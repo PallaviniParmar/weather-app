@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      color: #fff;
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.4);
+      width: 350px;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      width: 70%;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #ff9800;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #e68900;
+    }
+
+    .weather-info {
+      margin-top: 20px;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    img {
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🌤️ Weather App</h2>
+    <input type="text" id="locationInput" placeholder="Enter location">
+    <br>
+    <button onclick="getWeather()">Get Weather</button>
+
+    <div class="weather-info" id="weatherInfo"></div>
+  </div>
+
+  <script>
+    async function getWeather() {
+      const location = document.getElementById('locationInput').value;
+      const apiKey = "1a0eab7b2c2849eea4d55130251708"; 
+      const url = `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${location}&aqi=yes`;
+
+      try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("Location not found!");
+        const data = await response.json();
+
+        document.getElementById('weatherInfo').innerHTML = `
+          <h3>${data.location.name}, ${data.location.country}</h3>
+          <p><b>🌡️ Temperature:</b> ${data.current.temp_c}°C</p>
+          <p><b>🌥️ Condition:</b> ${data.current.condition.text}</p>
+          <p><b>💨 Wind:</b> ${data.current.wind_kph} kph</p>
+          <p><b>💧 Humidity:</b> ${data.current.humidity}%</p>
+          <img src="https:${data.current.condition.icon}" alt="Weather Icon">
+        `;
+      } catch (error) {
+        document.getElementById('weatherInfo').innerHTML = `<p style="color:red;">❌ ${error.message}</p>`;
+      }
+    }
+  </script>
+</body>
+</html>
